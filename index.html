@@ -1,0 +1,1329 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07111f">
+<title>VIE SCRIPT STUDIO — AI Builder</title>
+
+<style>
+:root {
+    --bg:#07111f;
+    --panel:#0d1b2d;
+    --panel2:#10243a;
+    --line:#1c3855;
+    --text:#eaf4ff;
+    --muted:#91a8c2;
+    --blue:#36a3ff;
+    --cyan:#52e0e8;
+    --good:#5be0a1;
+}
+
+* {
+    box-sizing:border-box;
+}
+
+body {
+    margin:0;
+    background:
+        radial-gradient(circle at 15% 0%,#12345a 0,transparent 32%),
+        linear-gradient(145deg,#050b14,#081729 55%,#07111f);
+    color:var(--text);
+    font:15px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif;
+    min-height:100vh;
+}
+
+button,textarea,input,select {
+    font:inherit;
+}
+
+button {
+    cursor:pointer;
+    border:0;
+}
+
+.app {
+    max-width:1400px;
+    margin:auto;
+    padding:24px;
+}
+
+.top {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:16px;
+    margin-bottom:22px;
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:13px;
+}
+
+.logo {
+    width:48px;
+    height:48px;
+    border-radius:15px;
+    background:linear-gradient(135deg,var(--blue),var(--cyan));
+    display:grid;
+    place-items:center;
+    color:#06101d;
+    font-weight:950;
+    font-size:20px;
+    box-shadow:0 0 28px #36a3ff55;
+}
+
+.brand h1 {
+    font-size:20px;
+    margin:0;
+    letter-spacing:.8px;
+}
+
+.brand p {
+    margin:2px 0 0;
+    color:var(--muted);
+    font-size:12px;
+}
+
+.pill {
+    border:1px solid #285477;
+    background:#0c2238;
+    color:#9dd8ff;
+    border-radius:99px;
+    padding:7px 12px;
+    font-size:12px;
+}
+
+.layout {
+    display:grid;
+    grid-template-columns:minmax(300px,420px) minmax(0,1fr);
+    gap:18px;
+}
+
+.panel {
+    background:linear-gradient(180deg,#102238ed,#0a1728f2);
+    border:1px solid var(--line);
+    border-radius:20px;
+    box-shadow:0 18px 55px #0004;
+    overflow:hidden;
+}
+
+.panel-head {
+    padding:17px 19px;
+    border-bottom:1px solid var(--line);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.panel-head h2 {
+    font-size:15px;
+    margin:0;
+}
+
+.panel-body {
+    padding:18px;
+}
+
+.label {
+    display:block;
+    color:#b8cce0;
+    font-size:12px;
+    font-weight:700;
+    margin:0 0 8px;
+}
+
+.field {
+    margin-bottom:17px;
+}
+
+textarea,input,select {
+    width:100%;
+    border:1px solid #24425f;
+    background:#071525;
+    color:var(--text);
+    border-radius:12px;
+    padding:12px 13px;
+    outline:none;
+}
+
+textarea:focus,input:focus,select:focus {
+    border-color:var(--blue);
+    box-shadow:0 0 0 3px #36a3ff20;
+}
+
+textarea {
+    min-height:170px;
+    resize:vertical;
+}
+
+select {
+    appearance:auto;
+}
+
+.hint {
+    color:var(--muted);
+    font-size:11px;
+    margin-top:7px;
+}
+
+.row {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+
+.btn {
+    border-radius:12px;
+    padding:11px 14px;
+    font-weight:800;
+    transition:.18s;
+}
+
+.btn-primary {
+    background:linear-gradient(100deg,#1689ed,#39c8e8);
+    color:#041321;
+    box-shadow:0 8px 25px #1689ed33;
+}
+
+.btn-primary:hover {
+    filter:brightness(1.1);
+    transform:translateY(-1px);
+}
+
+.btn-ghost {
+    background:#122b43;
+    border:1px solid #294a68;
+    color:#c8e5ff;
+}
+
+.btn-small {
+    padding:8px 11px;
+    font-size:12px;
+}
+
+.actions {
+    display:flex;
+    gap:9px;
+    flex-wrap:wrap;
+}
+
+.actions .btn-primary {
+    flex:1;
+}
+
+.status {
+    font-size:12px;
+    color:var(--good);
+    margin-top:12px;
+    min-height:18px;
+}
+
+.examples {
+    display:flex;
+    gap:7px;
+    flex-wrap:wrap;
+}
+
+.chip {
+    border:1px solid #274967;
+    background:#0a1c2e;
+    color:#a9d9ff;
+    border-radius:99px;
+    padding:7px 10px;
+    font-size:11px;
+}
+
+.chip:hover {
+    border-color:var(--blue);
+    background:#102d49;
+}
+
+.workspace {
+    min-width:0;
+}
+
+.tabs {
+    display:flex;
+    gap:7px;
+}
+
+.tab {
+    background:transparent;
+    color:var(--muted);
+    padding:7px 10px;
+    border-radius:9px;
+    font-size:12px;
+}
+
+.tab.active {
+    background:#163654;
+    color:#dff3ff;
+}
+
+.editor-wrap {
+    padding:0;
+}
+
+.editor-top {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:12px 16px;
+    border-bottom:1px solid var(--line);
+    background:#091727;
+}
+
+.filetag {
+    font-size:12px;
+    color:#9cc9ed;
+}
+
+.code {
+    margin:0;
+    padding:19px;
+    min-height:520px;
+    max-height:68vh;
+    overflow:auto;
+    white-space:pre;
+    font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;
+    color:#d3e8ff;
+    background:#06111e;
+    tab-size:4;
+}
+
+.notice {
+    border:1px solid #5c4b22;
+    background:#211d12;
+    color:#f2dca7;
+    border-radius:12px;
+    padding:12px 14px;
+    font-size:12px;
+    margin-top:15px;
+}
+
+.info {
+    border:1px solid #1c4968;
+    background:#0b2033;
+    color:#b8dfff;
+    border-radius:12px;
+    padding:12px 14px;
+    font-size:12px;
+    margin-top:12px;
+}
+
+.history {
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+    margin-top:12px;
+}
+
+.history button {
+    text-align:left;
+    background:#0a1b2c;
+    color:#b9d6ef;
+    border:1px solid #203c57;
+    border-radius:10px;
+    padding:9px 10px;
+    font-size:12px;
+}
+
+.history button:hover {
+    border-color:var(--blue);
+}
+
+.footer {
+    color:#718aa5;
+    font-size:11px;
+    text-align:center;
+    margin:20px 0 4px;
+}
+
+@media(max-width:900px) {
+    .layout {
+        grid-template-columns:1fr;
+    }
+
+    .code {
+        min-height:400px;
+        max-height:60vh;
+    }
+}
+
+@media(max-width:520px) {
+    .app {
+        padding:13px;
+    }
+
+    .top {
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    .row {
+        grid-template-columns:1fr;
+    }
+
+    .panel-body {
+        padding:14px;
+    }
+
+    .code {
+        font-size:11px;
+        padding:13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header class="top">
+    <div class="brand">
+        <div class="logo">V</div>
+
+        <div>
+            <h1>VIE SCRIPT STUDIO</h1>
+            <p>Natural-language Luau builder · Single-file edition</p>
+        </div>
+    </div>
+
+    <span class="pill">● OFFLINE BUILDER · v3.0</span>
+</header>
+
+<main class="layout">
+
+<section class="panel">
+
+    <div class="panel-head">
+        <h2>✦ Yêu cầu tạo script</h2>
+        <span class="pill">Studio Safe</span>
+    </div>
+
+    <div class="panel-body">
+
+        <div class="field">
+            <label class="label" for="prompt">
+                Mô tả script bạn muốn tạo
+            </label>
+
+            <textarea id="prompt"
+                placeholder="Ví dụ: Tạo một GUI màu xanh đen có nút bật/tắt chạy nhanh, kéo thả được trên điện thoại, có nút đóng và mở lại..."></textarea>
+
+            <div class="hint">
+                Mô tả càng cụ thể càng tốt: giao diện, màu sắc,
+                nút bấm, hành vi, nền tảng.
+            </div>
+        </div>
+
+        <div class="row">
+
+            <div class="field">
+                <label class="label" for="platform">
+                    Nền tảng
+                </label>
+
+                <select id="platform">
+                    <option value="studio">Roblox Studio</option>
+                    <option value="test">Local test / Prototype</option>
+                    <option value="both">Cả hai (nếu phù hợp)</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label class="label" for="device">
+                    Thiết bị
+                </label>
+
+                <select id="device">
+                    <option value="responsive">Mobile + PC</option>
+                    <option value="mobile">Điện thoại</option>
+                    <option value="pc">Máy tính</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="field">
+            <label class="label" for="kind">
+                Loại script
+            </label>
+
+            <select id="kind">
+                <option value="auto">Tự nhận diện theo yêu cầu</option>
+                <option value="gui">GUI / Menu</option>
+                <option value="movement">Di chuyển / Gameplay</option>
+                <option value="visual">Hiệu ứng / Hiển thị</option>
+                <option value="system">Hệ thống game</option>
+            </select>
+        </div>
+
+        <div class="field">
+
+            <label class="label">
+                Thử nhanh một yêu cầu
+            </label>
+
+            <div class="examples">
+
+                <button class="chip"
+                    data-example="Tạo GUI màu xanh đen, kéo thả được trên điện thoại, có nút đóng/mở và thông báo.">
+                    GUI kéo thả
+                </button>
+
+                <button class="chip"
+                    data-example="Tạo hệ thống sprint có nút chạy trên mobile, bật tắt được, có kiểm tra phía server.">
+                    Sprint mobile
+                </button>
+
+                <button class="chip"
+                    data-example="Tạo vòng tròn FOV chỉ để hiển thị quanh tâm màn hình, không tự ngắm hay tác động người chơi.">
+                    FOV hiển thị
+                </button>
+
+                <button class="chip"
+                    data-example="Tạo hệ thống checkpoint và lưu checkpoint hiện tại trong phiên chơi.">
+                    Checkpoint
+                </button>
+
+                <button class="chip"
+                    data-example="Tạo highlight cho NPC trong khu vực thử nghiệm của game do tôi tạo.">
+                    NPC highlight
+                </button>
+
+            </div>
+        </div>
+
+        <div class="actions">
+            <button class="btn btn-primary" id="generate">
+                ✦ Tạo mã Luau
+            </button>
+
+            <button class="btn btn-ghost" id="clear">
+                Xóa
+            </button>
+        </div>
+
+        <div class="status" id="status" aria-live="polite">
+            Sẵn sàng nhận yêu cầu.
+        </div>
+
+        <div class="info">
+            <b>Chế độ hiện tại:</b>
+            bộ tạo cục bộ nhận diện yêu cầu và sinh các mẫu Luau có sẵn.
+            Không cần mạng/API key. Đây chưa phải mô hình AI hội thoại trực tuyến.
+        </div>
+
+        <div class="notice">
+            <b>Giới hạn an toàn:</b>
+            chỉ tạo mã dùng trong Roblox Studio/game bạn quản lý.
+            Không tạo executor exploit, cheat, aimbot, auto-aim
+            hoặc ESP để theo dõi người chơi trong game của người khác.
+        </div>
+
+        <div class="field" style="margin-top:18px;margin-bottom:0">
+
+            <label class="label">
+                Lịch sử tạo gần đây
+            </label>
+
+            <div class="history" id="history">
+                <span class="hint">Chưa có lịch sử.</span>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="panel workspace">
+
+    <div class="panel-head">
+        <h2>⌘ Trình soạn mã</h2>
+
+        <div class="tabs">
+            <button class="tab active">Luau</button>
+            <button class="tab">Output</button>
+        </div>
+    </div>
+
+    <div class="editor-wrap">
+
+        <div class="editor-top">
+
+            <span class="filetag" id="filename">
+                VIE_GeneratedScript.lua
+            </span>
+
+            <div class="actions">
+
+                <button class="btn btn-ghost btn-small" id="copy">
+                    Sao chép
+                </button>
+
+                <button class="btn btn-ghost btn-small" id="download">
+                    Tải .lua
+                </button>
+
+            </div>
+        </div>
+
+        <pre class="code" id="output">-- Chào mừng đến với VIE SCRIPT STUDIO
+-- Nhập yêu cầu ở khung bên trái rồi nhấn “Tạo mã Luau”.
+-- Công cụ sẽ tạo mẫu code Roblox Studio an toàn để bạn chỉnh sửa.
+
+print("VIE SCRIPT STUDIO is ready!")</pre>
+
+    </div>
+</section>
+
+</main>
+
+<div class="footer">
+    VIE SCRIPT STUDIO · Dùng trong Roblox Studio và dự án bạn có quyền chỉnh sửa.
+</div>
+
+</div>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+let currentCode = $('output').textContent;
+let historyItems = [];
+
+const safeName = s =>
+    (s || 'GeneratedScript')
+    .replace(/[^a-z0-9_-]/gi,'_')
+    .slice(0,40) || 'GeneratedScript';
+
+
+/* ================================
+   GUI SCRIPT GENERATOR
+================================ */
+
+function guiScript(prompt, device) {
+
+return `-- VIE SCRIPT STUDIO | Draggable GUI starter
+-- Đặt LocalScript trong StarterPlayer > StarterPlayerScripts.
+-- GUI này chỉ là giao diện phía client; hãy kiểm tra quyền ở server cho hành động quan trọng.
+
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "VIE_Menu"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = playerGui
+
+local main = Instance.new("Frame")
+main.Name = "Main"
+main.Size = UDim2.fromOffset(280, 190)
+main.Position = UDim2.new(0.5, -140, 0.5, -95)
+main.BackgroundColor3 = Color3.fromRGB(9, 24, 42)
+main.BorderSizePixel = 0
+main.Parent = screenGui
+
+Instance.new("UICorner", main).CornerRadius = UDim.new(0, 14)
+
+local stroke = Instance.new("UIStroke")
+stroke.Color = Color3.fromRGB(48, 158, 255)
+stroke.Thickness = 1.5
+stroke.Parent = main
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, -48, 0, 42)
+title.Position = UDim2.fromOffset(14, 0)
+title.BackgroundTransparency = 1
+title.Text = "VIE CONTROL PANEL"
+title.TextColor3 = Color3.fromRGB(220, 241, 255)
+title.Font = Enum.Font.GothamBold
+title.TextSize = 14
+title.TextXAlignment = Enum.TextXAlignment.Left
+title.Parent = main
+
+local close = Instance.new("TextButton")
+close.Size = UDim2.fromOffset(30, 30)
+close.Position = UDim2.new(1, -38, 0, 6)
+close.Text = "×"
+close.TextSize = 20
+close.TextColor3 = Color3.new(1, 1, 1)
+close.BackgroundColor3 = Color3.fromRGB(30, 70, 105)
+close.Parent = main
+
+Instance.new("UICorner", close).CornerRadius = UDim.new(0, 8)
+
+local action = Instance.new("TextButton")
+action.Size = UDim2.new(1, -28, 0, 42)
+action.Position = UDim2.fromOffset(14, 62)
+action.Text = "BẤM ĐỂ THỬ"
+action.TextColor3 = Color3.new(1, 1, 1)
+action.Font = Enum.Font.GothamBold
+action.TextSize = 13
+action.BackgroundColor3 = Color3.fromRGB(25, 130, 220)
+action.Parent = main
+
+Instance.new("UICorner", action).CornerRadius = UDim.new(0, 9)
+
+local message = Instance.new("TextLabel")
+message.Size = UDim2.new(1, -28, 0, 48)
+message.Position = UDim2.fromOffset(14, 112)
+message.BackgroundTransparency = 1
+message.Text = "Menu đã sẵn sàng."
+message.TextColor3 = Color3.fromRGB(160, 195, 220)
+message.Font = Enum.Font.Gotham
+message.TextSize = 12
+message.TextWrapped = true
+message.Parent = main
+
+action.Activated:Connect(function()
+    message.Text = "Bạn có thể thay phần xử lý nút tại đây."
+end)
+
+close.Activated:Connect(function()
+    main.Visible = false
+end)
+
+-- Kéo thả bằng chuột hoặc cảm ứng
+
+local dragging = false
+local dragInput
+local dragStart
+local startPosition
+
+local function update(input)
+
+    local delta = input.Position - dragStart
+
+    main.Position = UDim2.new(
+        startPosition.X.Scale,
+        startPosition.X.Offset + delta.X,
+        startPosition.Y.Scale,
+        startPosition.Y.Offset + delta.Y
+    )
+
+end
+
+main.InputBegan:Connect(function(input)
+
+    if input.UserInputType == Enum.UserInputType.MouseButton1
+        or input.UserInputType == Enum.UserInputType.Touch then
+
+        dragging = true
+        dragStart = input.Position
+        startPosition = main.Position
+
+        input.Changed:Connect(function()
+
+            if input.UserInputState == Enum.UserInputState.End then
+                dragging = false
+            end
+
+        end)
+
+    end
+
+end)
+
+main.InputChanged:Connect(function(input)
+
+    if input.UserInputType == Enum.UserInputType.MouseMovement
+        or input.UserInputType == Enum.UserInputType.Touch then
+
+        dragInput = input
+
+    end
+
+end)
+
+UserInputService.InputChanged:Connect(function(input)
+
+    if dragging and input == dragInput then
+        update(input)
+    end
+
+end)
+`;
+}
+
+
+/* ================================
+   SPRINT SYSTEM GENERATOR
+================================ */
+
+function sprintScript() {
+
+return `-- VIE SCRIPT STUDIO | Sprint system (server-authoritative)
+
+-- Setup:
+-- 1) Tạo RemoteEvent tên SprintRequest trong ReplicatedStorage.
+-- 2) Script server bên dưới đặt trong ServerScriptService.
+-- 3) LocalScript client đặt trong StarterPlayerScripts.
+-- Tốc độ được quyết định ở server, client không tự chỉnh WalkSpeed.
+
+
+-- SERVER SCRIPT (ServerScriptService)
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Players = game:GetService("Players")
+
+local event = ReplicatedStorage:WaitForChild("SprintRequest")
+
+local NORMAL_SPEED = 16
+local SPRINT_SPEED = 24
+
+local lastRequest = {}
+
+event.OnServerEvent:Connect(function(player, wantsSprint)
+
+    if typeof(wantsSprint) ~= "boolean" then
+        return
+    end
+
+    local now = os.clock()
+
+    if lastRequest[player] and now - lastRequest[player] < 0.15 then
+        return
+    end
+
+    lastRequest[player] = now
+
+    local character = player.Character
+    local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+
+    if not humanoid or humanoid.Health <= 0 then
+        return
+    end
+
+    humanoid.WalkSpeed = wantsSprint and SPRINT_SPEED or NORMAL_SPEED
+
+end)
+
+Players.PlayerRemoving:Connect(function(player)
+    lastRequest[player] = nil
+end)
+
+
+-- CLIENT SCRIPT (StarterPlayerScripts - LocalScript)
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local player = Players.LocalPlayer
+local event = ReplicatedStorage:WaitForChild("SprintRequest")
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "SprintGui"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local button = Instance.new("TextButton")
+button.Size = UDim2.fromOffset(120, 48)
+button.Position = UDim2.new(1, -140, 1, -100)
+button.BackgroundColor3 = Color3.fromRGB(20, 115, 205)
+button.TextColor3 = Color3.new(1, 1, 1)
+button.Font = Enum.Font.GothamBold
+button.TextSize = 14
+button.Text = "SPRINT: OFF"
+button.Parent = gui
+
+Instance.new("UICorner", button).CornerRadius = UDim.new(0, 12)
+
+local enabled = false
+
+button.Activated:Connect(function()
+
+    enabled = not enabled
+
+    button.Text = enabled and "SPRINT: ON" or "SPRINT: OFF"
+
+    button.BackgroundColor3 = enabled
+        and Color3.fromRGB(15, 160, 110)
+        or Color3.fromRGB(20, 115, 205)
+
+    event:FireServer(enabled)
+
+end)
+`;
+}
+
+
+/* ================================
+   FOV VISUALIZER
+================================ */
+
+function fovScript() {
+
+return `-- VIE SCRIPT STUDIO | FOV circle visualizer ONLY
+
+-- LocalScript trong StarterPlayer > StarterPlayerScripts.
+-- Chỉ vẽ vòng tròn tham chiếu trên màn hình.
+-- Không tự ngắm, khóa mục tiêu hoặc đọc vị trí người chơi khác.
+
+local Players = game:GetService("Players")
+
+local player = Players.LocalPlayer
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "FOVVisualizer"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local circle = Instance.new("Frame")
+circle.Name = "VisualCircle"
+circle.AnchorPoint = Vector2.new(0.5, 0.5)
+circle.Position = UDim2.fromScale(0.5, 0.5)
+circle.Size = UDim2.fromOffset(220, 220)
+circle.BackgroundTransparency = 1
+circle.Parent = gui
+
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(1, 0)
+corner.Parent = circle
+
+local stroke = Instance.new("UIStroke")
+stroke.Color = Color3.fromRGB(55, 180, 255)
+stroke.Thickness = 2
+stroke.Transparency = 0.12
+stroke.Parent = circle
+
+-- Đổi kích thước để tùy chỉnh đường kính hiển thị.
+`;
+}
+
+
+/* ================================
+   CHECKPOINT SYSTEM
+================================ */
+
+function checkpointScript() {
+
+return `-- VIE SCRIPT STUDIO | Checkpoint example
+
+-- Đặt Script trong ServerScriptService.
+-- Tạo các Part checkpoint trong Workspace và gắn Attribute
+-- "CheckpointId" kiểu Number cho từng Part (1, 2, 3...).
+
+local Players = game:GetService("Players")
+
+local checkpointsFolder = workspace:WaitForChild("Checkpoints")
+local progress = {}
+
+local function setCheckpoint(player, checkpointPart)
+
+    local id = checkpointPart:GetAttribute("CheckpointId")
+
+    if typeof(id) ~= "number" then
+        return
+    end
+
+    progress[player] = math.max(progress[player] or 0, id)
+
+    player:SetAttribute("CurrentCheckpoint", progress[player])
+
+end
+
+for _, part in ipairs(checkpointsFolder:GetChildren()) do
+
+    if part:IsA("BasePart") then
+
+        part.Touched:Connect(function(hit)
+
+            local character = hit:FindFirstAncestorOfClass("Model")
+            local player = character and Players:GetPlayerFromCharacter(character)
+
+            if player then
+                setCheckpoint(player, part)
+            end
+
+        end)
+
+    end
+
+end
+
+Players.PlayerAdded:Connect(function(player)
+
+    progress[player] = 0
+    player:SetAttribute("CurrentCheckpoint", 0)
+
+end)
+
+Players.PlayerRemoving:Connect(function(player)
+    progress[player] = nil
+end)
+
+-- Ví dụ mở rộng: lưu progress bằng DataStoreService ở server,
+-- nhớ bật API Services trong Studio khi kiểm thử.
+`;
+}
+
+
+/* ================================
+   NPC HIGHLIGHT
+================================ */
+
+function npcHighlightScript() {
+
+return `-- VIE SCRIPT STUDIO | NPC test highlight
+
+-- LocalScript trong StarterPlayerScripts.
+-- Chỉ áp dụng cho NPC nằm trong Workspace > TestNPCs
+-- của game bạn quản lý.
+
+local folder = workspace:WaitForChild("TestNPCs")
+
+local function addHighlight(model)
+
+    if not model:IsA("Model") then
+        return
+    end
+
+    if model:FindFirstChildOfClass("Highlight") then
+        return
+    end
+
+    local highlight = Instance.new("Highlight")
+
+    highlight.Name = "TestNPC_Highlight"
+    highlight.Adornee = model
+
+    highlight.FillColor = Color3.fromRGB(30, 145, 255)
+    highlight.OutlineColor = Color3.fromRGB(170, 225, 255)
+
+    highlight.FillTransparency = 0.72
+    highlight.OutlineTransparency = 0.08
+
+    highlight.DepthMode = Enum.HighlightDepthMode.Occluded
+
+    highlight.Parent = model
+
+end
+
+for _, npc in ipairs(folder:GetChildren()) do
+    addHighlight(npc)
+end
+
+folder.ChildAdded:Connect(addHighlight)
+`;
+}
+
+
+/* ================================
+   CROSSHAIR
+================================ */
+
+function crosshairScript() {
+
+return `-- VIE SCRIPT STUDIO | Simple crosshair
+
+-- LocalScript trong StarterPlayerScripts.
+
+local player = game:GetService("Players").LocalPlayer
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "SimpleCrosshair"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local dot = Instance.new("Frame")
+
+dot.Name = "CenterDot"
+dot.AnchorPoint = Vector2.new(0.5, 0.5)
+dot.Position = UDim2.fromScale(0.5, 0.5)
+dot.Size = UDim2.fromOffset(5, 5)
+
+dot.BackgroundColor3 = Color3.fromRGB(235, 248, 255)
+dot.BorderSizePixel = 0
+
+dot.Parent = gui
+
+Instance.new("UICorner", dot).CornerRadius = UDim.new(1, 0)
+`;
+}
+
+
+/* ================================
+   GENERAL TEMPLATE
+================================ */
+
+function genericScript(prompt) {
+
+return `-- VIE SCRIPT STUDIO | Starter template
+
+-- Yêu cầu: ${prompt.replace(/\r?\n/g,' ').slice(0,220)}
+
+-- Đây là khung khởi tạo an toàn.
+-- Bổ sung logic riêng cho game của bạn.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local CONFIG = {
+    Debug = true,
+    SystemName = "VIE_CustomSystem",
+}
+
+local function log(...)
+
+    if CONFIG.Debug then
+        print("[ " .. CONFIG.SystemName .. " ]", ...)
+    end
+
+end
+
+local function setupPlayer(player)
+
+    log("Player ready:", player.Name)
+
+    -- TODO: Thêm logic gameplay ở đây.
+    -- Hành động ảnh hưởng đến dữ liệu hoặc người chơi
+    -- phải được xác thực ở server.
+
+end
+
+Players.PlayerAdded:Connect(setupPlayer)
+
+for _, player in ipairs(Players:GetPlayers()) do
+    task.spawn(setupPlayer, player)
+end
+
+log("System initialized.")
+`;
+}
+
+
+/* ================================
+   GENERATE SCRIPT
+================================ */
+
+function generate() {
+
+    const prompt = $('prompt').value.trim();
+
+    if (!prompt) {
+        $('status').textContent = 'Hãy nhập mô tả script trước nhé.';
+        return;
+    }
+
+    const p = prompt.toLowerCase();
+
+    const kind = $('kind').value;
+    const device = $('device').value;
+
+    let code;
+    let name;
+    let desc;
+
+    if (
+        kind === 'gui' ||
+        (kind === 'auto' &&
+        /(gui|menu|giao diện|nút bấm|kéo thả|panel)/i.test(p))
+    ) {
+
+        code = guiScript(prompt, device);
+        name = 'VIE_Menu.lua';
+        desc = 'Đã tạo GUI kéo thả tương thích chuột/cảm ứng.';
+
+    } else if (
+        kind === 'movement' ||
+        (kind === 'auto' &&
+        /(sprint|chạy nhanh|tăng tốc|di chuyển)/i.test(p))
+    ) {
+
+        code = sprintScript();
+        name = 'VIE_SprintSystem.lua';
+        desc = 'Đã tạo hệ thống sprint có xác thực phía server.';
+
+    } else if (
+        kind === 'visual' ||
+        (kind === 'auto' &&
+        /(fov|vòng tròn|crosshair|tâm ngắm|highlight|npc)/i.test(p))
+    ) {
+
+        if (/npc|highlight/.test(p)) {
+
+            code = npcHighlightScript();
+            name = 'VIE_NPCHighlight.lua';
+            desc = 'Đã tạo highlight dành riêng cho NPC test.';
+
+        } else if (/crosshair|tâm ngắm/.test(p)) {
+
+            code = crosshairScript();
+            name = 'VIE_Crosshair.lua';
+            desc = 'Đã tạo crosshair hiển thị đơn giản.';
+
+        } else {
+
+            code = fovScript();
+            name = 'VIE_FOVVisualizer.lua';
+            desc = 'Đã tạo vòng FOV chỉ để hiển thị.';
+
+        }
+
+    } else if (
+        kind === 'system' ||
+        (kind === 'auto' &&
+        /(checkpoint|điểm lưu|mốc)/i.test(p))
+    ) {
+
+        code = checkpointScript();
+        name = 'VIE_Checkpoint.lua';
+        desc = 'Đã tạo ví dụ checkpoint phía server.';
+
+    } else {
+
+        code = genericScript(prompt);
+        name = 'VIE_CustomSystem.lua';
+        desc = 'Đã tạo khung Luau cơ bản theo mô tả; phần logic riêng cần bổ sung.';
+
+    }
+
+    currentCode = code;
+
+    $('output').textContent = code;
+    $('filename').textContent = name;
+    $('status').textContent = desc;
+
+    historyItems.unshift({
+        prompt,
+        code,
+        name
+    });
+
+    historyItems = historyItems.slice(0, 6);
+
+    renderHistory();
+
+}
+
+
+/* ================================
+   HISTORY
+================================ */
+
+function renderHistory() {
+
+    const host = $('history');
+
+    host.innerHTML = '';
+
+    if (!historyItems.length) {
+
+        host.innerHTML = '<span class="hint">Chưa có lịch sử.</span>';
+        return;
+
+    }
+
+    historyItems.forEach((item, i) => {
+
+        const b = document.createElement('button');
+
+        b.textContent = (i + 1) + '. ' + item.prompt.slice(0, 65);
+        b.title = item.prompt;
+
+        b.addEventListener('click', () => {
+
+            currentCode = item.code;
+
+            $('output').textContent = item.code;
+            $('filename').textContent = item.name;
+            $('prompt').value = item.prompt;
+
+            $('status').textContent = 'Đã mở lại bản tạo trước.';
+
+        });
+
+        host.appendChild(b);
+
+    });
+
+}
+
+
+/* ================================
+   BUTTON EVENTS
+================================ */
+
+$('generate').addEventListener('click', generate);
+
+
+$('clear').addEventListener('click', () => {
+
+    $('prompt').value = '';
+
+    $('status').textContent = 'Đã xóa nội dung yêu cầu.';
+
+});
+
+
+$('copy').addEventListener('click', async () => {
+
+    try {
+
+        await navigator.clipboard.writeText(currentCode);
+
+        $('status').textContent = 'Đã sao chép mã Luau.';
+
+    } catch(e) {
+
+        $('status').textContent =
+            'Không thể sao chép tự động; hãy chọn và copy mã.';
+
+    }
+
+});
+
+
+$('download').addEventListener('click', () => {
+
+    const blob = new Blob(
+        [currentCode],
+        {type:'text/plain;charset=utf-8'}
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement('a');
+
+    a.href = url;
+    a.download = $('filename').textContent;
+
+    a.click();
+
+    URL.revokeObjectURL(url);
+
+});
+
+
+/* ================================
+   EXAMPLE BUTTONS
+================================ */
+
+document.querySelectorAll('[data-example]').forEach(b => {
+
+    b.addEventListener('click', () => {
+
+        $('prompt').value = b.dataset.example;
+
+        $('status').textContent =
+            'Đã điền ví dụ. Nhấn Tạo mã Luau.';
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
